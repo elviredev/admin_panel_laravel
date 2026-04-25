@@ -1,42 +1,45 @@
-<h2>Admin Login</h2>
+@extends('admin.layouts.master')
+@section('auth-content')
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <h1 class="login-title">Admin Login</h1>
+    <p class="login-subtitle">Sign in to your account</p>
+  </div>
 
-@if($errors->any())
-  @foreach ($errors->all() as $error)
-    {{ $error }}<br>
-  @endforeach
-@endif
+  <!-- Form -->
+  <form action="{{ route('admin_login_submit') }}" method="POST">
+    @csrf
 
-@if(session('success'))
-  {{ session('success') }}
-@endif
+    <div class="mb-3">
+      <label class="label-custom">Email Address</label>
+      <div class="login-input-wrap">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" name="email" class="form-control-custom" placeholder="you@example.com">
+      </div>
+    </div>
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <label class="form-label text-sm fw-medium text-gray-700 mb-0">Password</label>
+      </div>
+      <div class="login-input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" class="form-control-custom" placeholder="••••••••">
+      </div>
+    </div>
+    <div class="mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <label class="form-label text-sm fw-medium text-gray-700 mb-0">Password Confirmation</label>
+      </div>
+      <div class="login-input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password_confirmation" class="form-control-custom" placeholder="••••••••">
+      </div>
+    </div>
+    <div class="mb-3">
+      <a href="{{ route('admin_forget_password') }}" class="text-sm text-primary-600 text-decoration-none">Forgot password?</a>
+    </div>
 
-@if(session('error'))
-  {{ session('error') }}
-@endif
+    <button type="submit" class="btn-login w-100">Sign In</button>
+  </form>
+@endsection
 
-
-<form action="{{ route('admin_login_submit') }}" method="POST">
-  @csrf
-
-  <table>
-    <tr>
-      <td>Email: </td>
-      <td><input type="text" name="email"></td>
-    </tr>
-    <tr>
-      <td>Password: </td>
-      <td><input type="password" name="password"></td>
-    </tr>
-    <tr>
-      <td>Confirm Password: </td>
-      <td><input type="password" name="password_confirmation"></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td>
-        <button type="submit">Login</button>
-        <div><a href="{{ route('admin_forget_password') }}">Forget Password?</a></div>
-      </td>
-    </tr>
-  </table>
-</form>

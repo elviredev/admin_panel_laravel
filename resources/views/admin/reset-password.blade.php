@@ -1,35 +1,30 @@
-<h2>Admin Reset Password</h2>
+@extends('admin.layouts.master')
+@section('auth-content')
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <h1 class="login-title">Reset Password</h1>
+    <p class="login-subtitle">Enter your new password below.</p>
+  </div>
 
-@if($errors->any())
-  @foreach ($errors->all() as $error)
-    {{ $error }}<br>
-  @endforeach
-@endif
+  <!-- Form -->
+  <form action="{{ route('admin_reset_password_submit',[$token,$email]) }}" method="POST">
+    @csrf
 
-@if(session('success'))
-  {{ session('success') }}
-@endif
+    <div class="mb-3">
+      <label class="label-custom">New Password</label>
+      <div class="login-input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="password" class="form-control-custom" placeholder="••••••••">
+      </div>
+    </div>
+    <div class="mb-3">
+      <label class="label-custom">Confirm Password</label>
+      <div class="login-input-wrap">
+        <i class="fa-solid fa-lock"></i>
+        <input type="password" name="confirm_password" class="form-control-custom" placeholder="••••••••">
+      </div>
+    </div>
+    <button type="submit" class="btn-login w-100">Reset Password</button>
+  </form>
+@endsection
 
-@if(session('error'))
-  {{ session('error') }}
-@endif
-
-<form action="{{ route('admin_reset_password_submit',[$token,$email]) }}" method="POST">
-  @csrf
-  <table>
-    <tr>
-      <td>Password: </td>
-      <td><input type="password" name="password"></td>
-    </tr>
-    <tr>
-      <td>Confirm Password: </td>
-      <td><input type="password" name="confirm_password"></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td>
-        <button type="submit">Submit</button>
-      </td>
-    </tr>
-  </table>
-</form>

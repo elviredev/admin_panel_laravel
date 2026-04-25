@@ -1,33 +1,30 @@
-<h2>Admin Forget Password</h2>
+@extends('admin.layouts.master')
+@section('auth-content')
+  <!-- Logo -->
+  <div class="text-center mb-4">
+    <h1 class="login-title">Forgot Password</h1>
+    <p class="login-subtitle">Enter your email and we'll send you a reset link.</p>
+  </div>
 
-@if($errors->any())
-  @foreach ($errors->all() as $error)
-    {{ $error }}<br>
-  @endforeach
-@endif
+  <!-- Form -->
+  <form action="{{ route('admin_forget_password_submit') }}" method="POST">
+    @csrf
 
-@if(session('success'))
-  {{ session('success') }}
-@endif
+    <div class="mb-3">
+      <label class="label-custom">Email Address</label>
+      <div class="login-input-wrap">
+        <i class="fa-regular fa-envelope"></i>
+        <input type="email" name="email" class="form-control-custom" placeholder="you@example.com">
+      </div>
+    </div>
+    <button type="submit" class="btn-login w-100">Send Reset Link</button>
+  </form>
 
-@if(session('error'))
-  {{ session('error') }}
-@endif
+  <p class="text-center text-sm text-gray-500 mt-4 mb-0">
+    <a href="{{ route('admin_login') }}" class="text-primary-600 text-decoration-none fw-medium">
+      <i class="fa-solid fa-arrow-left me-1"></i>Back to Login
+    </a>
+  </p>
+@endsection
 
-<form action="{{ route('admin_forget_password_submit') }}" method="post">
-  @csrf
-  <table>
-    <tr>
-      <td>Email: </td>
-      <td><input type="text" name="email" placeholder="Email"></td>
-    </tr>
-    <tr>
-      <td></td>
-      <td>
-        <button type="submit">Submit</button>
-        <div><a href="{{ route('admin_login') }}">Back to login page</a></div>
-      </td>
-    </tr>
-  </table>
-</form>
 
